@@ -4,7 +4,13 @@ A native Rust sticky notes application for Arch Linux, using GTK4 and SQLite.
 Launching it opens your most recently edited sticky note in a small desktop window.
 The three dots in its top-right corner open the complete notes board.
 
-![Native sticky note](native/assets/preview-sticky.png)
+Website: [bananatruck.github.io/nerv-fieldnotes](https://bananatruck.github.io/nerv-fieldnotes/)
+
+![A sticky note window](native/assets/preview-sticky.png)
+
+![The notes board](native/assets/preview-board.png)
+
+Both images are the real app with sample notes, captured on Ubuntu 24.04.
 
 ## Use it
 
@@ -12,7 +18,7 @@ Launch **NERV Fieldnotes** from your application menu, or run `~/.local/bin/nerv
 Type directly into the sticky.
 Changes save automatically after a short pause and when you close the window.
 Use **+** for another sticky and the dots menu for all notes, forwarding, archive, and trash.
-Expand **Note options** for tags, paper color, pinning, and checklist mode.
+Choose **Note options** in the dots menu for the title, tags, paper color, pinning, and checklist mode.
 
 Each sticky is an independent, resizable native window.
 Its size is remembered when you close it.
@@ -35,7 +41,9 @@ The runtime requires GTK4 and SQLite.
 Building also requires Rust and pkgconf.
 
 ```sh
-sudo pacman -S --needed rust pkgconf gtk4 sqlite
+sudo pacman -S --needed git rust pkgconf gtk4 sqlite
+git clone https://github.com/bananatruck/nerv-fieldnotes
+cd nerv-fieldnotes
 bash scripts/install-native.sh
 ```
 
@@ -50,6 +58,9 @@ nerv-fieldnotes --board     # full board
 ```
 
 Use `~/.local/bin/nerv-fieldnotes` if `~/.local/bin` is not on your PATH.
+
+The app is made for Arch Linux.
+It also builds, passes its tests, and installs with the same script on Ubuntu 24.04 with `libgtk-4-dev` (4.14) and `libsqlite3-dev`.
 
 ## Forward to your agents
 
@@ -90,6 +101,7 @@ Browser-local notes must be exported from that version before import.
 ## Development
 
 ```sh
+python3 scripts/check-site.py
 cargo test --manifest-path native/Cargo.toml --locked -j 1
 cargo clippy --manifest-path native/Cargo.toml --all-targets --locked -j 1 -- -D warnings
 cargo build --manifest-path native/Cargo.toml --release --locked -j 1
@@ -99,8 +111,14 @@ cargo build --manifest-path native/Cargo.toml --release --locked -j 1
 
 The desktop window manager controls window placement and any always-on-top setting.
 Pinning a note marks it as a favorite in Fieldnotes.
-The app does not synchronize devices.
+The app does not synchronize devices, and it has no account or telemetry.
+Notes are stored unencrypted.
 
 ```sh
 bash scripts/uninstall-native.sh
 ```
+
+## Licence
+
+This project has no licence yet.
+Ask before you reuse the code.

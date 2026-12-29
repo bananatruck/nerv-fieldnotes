@@ -14,6 +14,12 @@ The test workspace uses a temporary data directory, keeping personal notes untou
 - The desktop entry passed validation and is visible through the desktop application registry.
 - The legacy browser service is disabled and inactive.
 
+## Repeated on 29 December 2026
+
+The suite was run again on Ubuntu 24.04 with GTK 4.14.5 and SQLite 3.45.1, under Xvfb.
+All 30 Rust tests, all 27 native GTK checks, the single-instance test, the installer, and the uninstaller passed.
+This run did not cover Arch Linux, a Wayland session, or a real desktop launcher.
+
 ## Checks
 
 - Unit tests cover note validation, search, task toggles, import recency, SQLite persistence, recovery drafts, and compatible inbox delivery.
