@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>NERV Fieldnotes: native sticky notes for Arch Linux</title>
+<meta name="description" content="A small sticky notes app for Arch Linux, built with Rust and GTK4. Notes save as you type, stay on your computer, and can be handed to a coding agent.">
+<link rel="canonical" href="https://bananatruck.github.io/nerv-fieldnotes/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#752a20">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NERV Fieldnotes">
+<meta property="og:title" content="NERV Fieldnotes: native sticky notes for Arch Linux">
+<meta property="og:description" content="Small notes that save as you type and stay on your computer.">
+<meta property="og:url" content="https://bananatruck.github.io/nerv-fieldnotes/">
+<meta property="og:image" content="https://bananatruck.github.io/nerv-fieldnotes/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three real sticky note windows in amber, green and paper, on a brick red ground.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NERV Fieldnotes","description":"A native sticky notes app for Linux, built with Rust, GTK4 and SQLite.","applicationCategory":"ProductivityApplication","operatingSystem":"Arch Linux","softwareVersion":"2.0.0","url":"https://bananatruck.github.io/nerv-fieldnotes/","screenshot":"https://bananatruck.github.io/nerv-fieldnotes/board.webp","author":{"@type":"Person","name":"Keshav Jindal","url":"https://github.com/bananatruck"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="./">NERV Fieldnotes</a>
+  <nav aria-label="Page">
+    <a href="#agents">Agents</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/bananatruck/nerv-fieldnotes">Source</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="desk">
+  <div class="pitch">
+    <h1><span>Write it down. </span><span>It's already saved.</span></h1>
+    <p>NERV Fieldnotes puts small sticky notes on your Arch Linux desktop. Each one is its own window. There is no save button to remember and no account to make.</p>
+    <p><a class="button" href="#install">Install Fieldnotes</a></p>
+  </div>
+  <img class="note a" src="note-paper.webp" width="622" height="382" alt="A paper coloured sticky: Rename the settings file and keep the old name working. Do not touch the tests.">
+  <img class="note b" src="note-amber.webp" width="622" height="382" alt="An amber sticky: Red lentils, one tin of tomatoes, cumin. Blend half of it. Lemon at the end.">
+  <img class="note c" src="note-green.webp" width="622" height="382" alt="A green sticky with a checklist: update the version and write the notes are done, tag it and tell Sam are not.">
+  <img class="note d" src="note-red.webp" width="622" height="382" alt="A red sticky: Fails only when the server answers 429. Wait time is read as seconds, but it is a date.">
+  <img class="note e" src="note-purple.webp" width="622" height="382" alt="A purple sticky: Library closes at 6 on Friday. Two are on the desk, one is in the car.">
+</section>
+<p class="real">Real windows from the app with sample notes, captured on Ubuntu 24.04. On Arch the font and window buttons follow your system.</p>
+
+<section class="board">
+  <div>
+    <h2>One note in front, the rest a click away</h2>
+    <p>Opening the app brings back the note you edited last. The three dots open the board, where you can search, pin, archive and undo.</p>
+  </div>
+  <img src="board.webp" loading="lazy" width="1980" height="1260" alt="The notes board. A sidebar lists all notes, pinned, archive, trash and agent inbox. Cards show five notes with their tags and dates, above a line giving the path of the local database.">
+</section>
+
+<section id="agents" class="agents">
+  <img src="menu.webp" loading="lazy" width="268" height="672" alt="The menu of a sticky: all notes, forward to agent, note options, archive note, move to trash, save and close.">
+  <div>
+    <h2>Hand a note to your coding agent</h2>
+    <p>Pick Forward to agent, check the text, and send it to an inbox on your own computer. Your agent reads it with a command and gets JSON back.</p>
+    <pre tabindex="0" aria-label="Reading the agent inbox"><code><b>$ fieldnotes-agent list --agent codex</b>
+"items": [
+  {
+    "agent": "codex",
+    "body": "Rename the settings file and keep the old name working.\n\nDo not touch the tests.",
+    "id": "settings-rename",
+    "status": "pending",
+    "title": "Ask the agent"
+  }
+]
+<b>$ fieldnotes-agent ack settings-rename</b></code></pre>
+    <p>The output is real, with some fields left out. Fieldnotes never starts an agent and never runs what a note says. An acknowledgement means the note was received, not that the work is done.</p>
+  </div>
+</section>
+
+<section class="keys">
+  <h2>Keys worth knowing</h2>
+  <dl>
+    <div><dt><kbd>Ctrl</kbd> <kbd>N</kbd></dt><dd>New sticky</dd></div>
+    <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Open the board and search</dd></div>
+    <div><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Save and close</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close the sticky or hide the board</dd></div>
+  </dl>
+</section>
+
+<section class="limits">
+  <h2>Before you install</h2>
+  <ul>
+    <li>It is made for Arch Linux. It also builds and passes its tests on Ubuntu 24.04 with GTK 4.14.</li>
+    <li>You build it from source. There is no package yet.</li>
+    <li>It does not sync between computers. Export a backup and import it on the other one.</li>
+    <li>Your window manager decides whether a note stays on top. Pinning marks a favourite.</li>
+    <li>The project has no licence yet. Ask before you reuse the code.</li>
+  </ul>
+</section>
+
+<section id="install" class="install">
+  <h2>Install on Arch Linux</h2>
+  <pre tabindex="0"><code>sudo pacman -S --needed git rust pkgconf gtk4 sqlite
+git clone https://github.com/bananatruck/nerv-fieldnotes
+cd nerv-fieldnotes
+bash scripts/install-native.sh</code></pre>
+  <p>The script builds the app and adds it to your application menu, without root. <code>bash scripts/uninstall-native.sh</code> removes it and leaves your notes alone.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://github.com/bananatruck">Keshav Jindal</a>. Its terminal companion is <a href="https://bananatruck.github.io/nervtop/">nervtop</a>. Fieldnotes is independent work and uses no art, logos or fonts from any show.</p>
+  <p>Your notes stay on your computer. This site sets no cookies and runs no scripts. <a href="privacy.html">Privacy</a></p>
+</footer>
+</body>
+</html>

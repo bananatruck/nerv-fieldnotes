@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacy: NERV Fieldnotes and this site</title>
+<meta name="description" content="NERV Fieldnotes keeps your notes in a file on your computer and sends them nowhere. Where they are, how to delete them, and what this website stores (nothing).">
+<link rel="canonical" href="https://bananatruck.github.io/nerv-fieldnotes/privacy.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#752a20">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="name" href="./">NERV Fieldnotes</a></header>
+<main id="main" class="text">
+<h1>Privacy</h1>
+<h2>The app</h2>
+<p>Your notes, drafts, settings and agent inbox are in one database on your computer, normally <code>~/.local/share/nerv-fieldnotes/inbox.sqlite3</code>. Notes you forward are also saved as Markdown in the <code>inbox</code> folder beside it. The files are not encrypted.</p>
+<p>The app has no account, no sync and no telemetry, and it sends your notes to nobody. If you forward a note, any program on your computer that can read your files can read it. What a coding agent then does with the text is up to that agent.</p>
+<p>Notes stay until you delete them. Uninstalling the app leaves them in place. To remove everything, delete the <code>~/.local/share/nerv-fieldnotes</code> folder.</p>
+<h2>This website</h2>
+<p>This site sets no cookies, stores nothing in your browser and runs no scripts. It has no analytics. Pages, fonts and images all come from this site.</p>
+<p>GitHub Pages hosts it. GitHub receives your IP address when you visit and says it logs it for security. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<h2>Questions</h2>
+<p>Open an issue on <a href="https://github.com/bananatruck/nerv-fieldnotes/issues">GitHub Issues</a>. Issues are public.</p>
+</main>
+<footer><p><a href="./">Back to NERV Fieldnotes</a></p></footer>
+</body>
+</html>
